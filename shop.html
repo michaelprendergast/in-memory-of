@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prints — Zakk Ziegler</title>
+<meta name="description" content="Order a print of Zakk Ziegler's work. Proceeds go to the fund for his son, Lucien.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="16x16">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zakkziegler.com/shop.html">
+<meta property="og:title" content="Prints — Porco Dio Art">
+<meta property="og:description" content="Order a print of Zakk Ziegler's work. Proceeds go to the fund for his son, Lucien.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prints — Porco Dio Art">
+<meta name="twitter:description" content="Order a print of Zakk Ziegler's work. Proceeds go to the fund for his son, Lucien.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="site-nav" aria-label="Site pages">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html" aria-current="page">Prints</a>
+      <a href="about.html">About</a>
+      <a href="obituary.html">Obituary</a>
+    </nav>
+  </div>
+</header>
+
+<div id="view">
+<main class="shop" id="shop">
+  <section class="shop-intro">
+    <img class="shop-intro-photo" src="images/sales/zakk-and-lucien-car.jpg" alt="Zakk and his son Lucien">
+    <div>
+      <h1 class="shop-title">Prints</h1>
+      <p class="shop-lede">Order a print of Zakk&rsquo;s work. Each one is made to order on archival matte fine art paper and shipped within the US. All proceeds go to the fund for his son, Lucien.</p>
+    </div>
+  </section>
+
+  <div class="shop-bar">
+    <nav class="shop-jump" aria-label="Shop sections">
+      <a href="#shop-featured-section">Featured</a>
+      <a href="#shop-art-section">Paintings</a>
+      <a href="#shop-photo-section">Photography</a>
+    </nav>
+    <button class="shop-cart-btn" id="shop-cart-btn" type="button">Cart <span class="shop-cart-count" id="shop-cart-count">0</span></button>
+  </div>
+
+  <section class="shop-section" id="shop-featured-section" aria-labelledby="shop-featured-heading">
+    <h2 class="shop-heading" id="shop-featured-heading">Featured</h2>
+    <div class="shop-featured" id="shop-featured"></div>
+  </section>
+
+  <section class="shop-section" id="shop-art-section" aria-labelledby="shop-art-heading">
+    <h2 class="shop-heading" id="shop-art-heading">Paintings &amp; works on paper <span class="shop-heading-count" id="shop-art-count"></span></h2>
+    <div class="gallery shop-grid" id="shop-art"></div>
+  </section>
+
+  <section class="shop-section" id="shop-photo-section" aria-labelledby="shop-photo-heading">
+    <h2 class="shop-heading" id="shop-photo-heading">Photography <span class="shop-heading-count" id="shop-photo-count"></span></h2>
+    <div class="gallery shop-grid" id="shop-photos"></div>
+  </section>
+</main>
+
+<dialog class="print-dialog" id="print-dialog" aria-labelledby="print-title">
+  <div class="print-dialog-inner">
+    <button class="dialog-close" id="print-dialog-close" type="button" aria-label="Close">&#10005;</button>
+    <div class="print-preview">
+      <div class="print-sheet" id="print-sheet">
+        <div class="print-sheet-art"><img id="print-image" src="" alt=""></div>
+      </div>
+      <p class="print-preview-note" id="print-preview-note"></p>
+    </div>
+    <form class="print-options" id="print-form">
+      <h2 class="print-title" id="print-title"></h2>
+      <p class="print-meta" id="print-meta"></p>
+
+      <fieldset class="print-sizes">
+        <legend class="print-label">Size</legend>
+        <div class="print-size-list" id="print-size-list"></div>
+      </fieldset>
+
+      <p class="print-label">Paper</p>
+      <p class="print-paper" id="print-paper"></p>
+
+      <div class="print-qty-row">
+        <label class="print-label" for="print-qty">Quantity</label>
+        <div class="qty">
+          <button class="qty-btn" type="button" data-qty="-1" aria-label="Decrease quantity">&minus;</button>
+          <input class="qty-input" id="print-qty" type="number" min="1" max="10" value="1" inputmode="numeric">
+          <button class="qty-btn" type="button" data-qty="1" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <p class="print-price" id="print-price"></p>
+      <button class="btn-primary" type="submit">Add to cart</button>
+      <p class="print-status" id="print-status" role="status"></p>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+  <div class="cart-dialog-inner">
+    <div class="cart-head">
+      <h2 class="cart-title" id="cart-title">Your cart</h2>
+      <button class="dialog-close" id="cart-dialog-close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+    <div class="cart-foot">
+      <p class="cart-subtotal" id="cart-subtotal"></p>
+      <p class="cart-note">Ships within the US only. Shipping and tax are added at checkout. All proceeds go to the fund for Lucien.</p>
+      <button class="btn-primary" id="cart-checkout" type="button">Checkout</button>
+      <p class="cart-status" id="cart-status" role="status"></p>
+    </div>
+  </div>
+</dialog>
+</div>
+
+<footer class="site-footer">
+  <span>In memory of Zakk Ziegler</span>
+  <span class="rule" aria-hidden="true"></span>
+  <span id="site-stats"></span>
+</footer>
+
+<script src="photos.js"></script>
+<script src="prints.js"></script>
+<script src="script.js"></script>
+<script src="stats.js"></script>
+<script src="player.js"></script>
+<script src="book.js"></script>
+<script src="roll.js"></script>
+<script src="shop.js"></script>
+<script src="router.js"></script>
+</body>
+</html>

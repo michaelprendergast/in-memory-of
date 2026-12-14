@@ -13,11 +13,8 @@ function initIndexPage() {
   // ones have entries yet — sections with nothing in them just show
   // the existing empty state rather than being hidden from the nav.
   // "All" is last and never the default — the site opens on Artwork.
-  // "Sales" is a placeholder for prints of his work (via Shopify,
-  // eventually) -- there's no "sales"-type entry in photos.js yet, so
-  // it always falls through to the empty state, which shows a
-  // coming-soon message instead of the usual one (see renderGallery).
-  const TYPES = ["photo", "photography", "sculpture", "text", "audio", "sales", "all"];
+  // Prints for sale live on their own page (shop.html), not as a tab.
+  const TYPES = ["photo", "photography", "sculpture", "text", "audio", "all"];
   const TYPE_LABELS = {
     all: "All",
     photo: "Artwork",
@@ -25,7 +22,6 @@ function initIndexPage() {
     sculpture: "Mixed Media",
     text: "Text",
     audio: "Audio",
-    sales: "Sales",
   };
   const DEFAULT_TYPE = "photo";
 
@@ -44,6 +40,7 @@ function initIndexPage() {
   const prevBtn = document.getElementById("lightbox-prev");
   const nextBtn = document.getElementById("lightbox-next");
   const copyLinkBtn = document.getElementById("lightbox-copy-link");
+  const buyLink = document.getElementById("lightbox-buy-link");
 
   const allPhotos = (typeof PHOTOS !== "undefined" && Array.isArray(PHOTOS) ? PHOTOS : []).filter(
     (p) => !p.hidden
@@ -380,11 +377,8 @@ function initIndexPage() {
 
     if (visiblePhotos.length === 0) {
       emptyState.innerHTML =
-        activeType === "sales"
-          ? '<img class="empty-state-photo" src="images/sales/zakk-and-lucien-car.jpg" alt="Zakk and his son Lucien">' +
-            "<br>Prints of Zakk&rsquo;s work aren&rsquo;t available yet &ndash; check back soon."
-          : "Nothing indexed yet.<br>" +
-            "Add a file to <code>/images</code>, <code>/audio</code>, or <code>/text</code>, and register it in <code>photos.js</code>.";
+        "Nothing indexed yet.<br>" +
+        "Add a file to <code>/images</code>, <code>/audio</code>, or <code>/text</code>, and register it in <code>photos.js</code>.";
       emptyState.hidden = false;
       return;
     }
@@ -607,6 +601,10 @@ function initIndexPage() {
     lightboxMeta.textContent = metaLine(photo);
     lightboxSpecs.textContent = specLine(photo);
     lightboxSpecs.hidden = specLine(photo).length === 0;
+
+    const forSale = !isText && typeof PRINTS !== "undefined" && PRINTS[photo.file];
+    buyLink.hidden = !forSale;
+    if (forSale) buyLink.href = "shop.html?print=" + encodeURIComponent(photo.file);
   }
 
   function step(delta) {
@@ -630,6 +628,9 @@ function initIndexPage() {
   closeBtn.addEventListener("click", closeLightbox);
   prevBtn.addEventListener("click", () => step(-1));
   nextBtn.addEventListener("click", () => step(1));
+  // Close first so the lightbox's keydown listener doesn't outlive the
+  // page swap; router.js then handles the navigation itself.
+  buyLink.addEventListener("click", closeLightbox);
   let copyLinkTimer = null;
   copyLinkBtn.addEventListener("click", () => {
     navigator.clipboard

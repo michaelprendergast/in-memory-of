@@ -13,7 +13,7 @@
   // #view region for some reason, it just falls back to a real
   // navigation rather than breaking.
 
-  const ROUTES = new Set(["", "index.html", "gallery.html", "about.html", "obituary.html"]);
+  const ROUTES = new Set(["", "index.html", "gallery.html", "shop.html", "about.html", "obituary.html"]);
 
   function pageName(pathname) {
     return pathname.split("/").pop() || "index.html";
@@ -33,6 +33,8 @@
       if (window.initIndexPage) window.initIndexPage();
     } else if (page === "obituary.html") {
       if (window.initObituaryPage) window.initObituaryPage();
+    } else if (page === "shop.html") {
+      if (window.initShopPage) window.initShopPage();
     }
     // "", "index.html" (the landing page) and "about.html" are static
     // content -- nothing to initialize.
@@ -44,6 +46,18 @@
   // when it resolves -- a stale response landing after a newer
   // navigation started is just dropped.
   let navToken = 0;
+
+  // The last address #view was shown at. A #fragment jump within the
+  // page also fires popstate (on the jump and on back/forward across
+  // it); comparing against this lets those scroll natively instead of
+  // re-fetching the page.
+  let lastLocation = window.location.href;
+
+  function samePage(a, b) {
+    const x = new URL(a);
+    const y = new URL(b);
+    return x.pathname === y.pathname && x.search === y.search;
+  }
 
   function navigate(href, push) {
     const url = new URL(href, window.location.href);
@@ -66,6 +80,7 @@
         oldView.innerHTML = newView.innerHTML;
         updateActiveNav(url.pathname);
         if (push) history.pushState(null, "", url.href);
+        lastLocation = url.href;
         window.scrollTo(0, 0);
         runPageInit(url.pathname);
       })
@@ -91,6 +106,13 @@
     }
     if (url.origin !== window.location.origin) return;
     if (!ROUTES.has(pageName(url.pathname))) return;
+    // In-page anchors (e.g. the shop's section links) scroll natively.
+    // Pages rewrite their own query string with replaceState, so take
+    // the current address as the baseline for the popstate this causes.
+    if (url.hash && samePage(url.href, window.location.href)) {
+      lastLocation = window.location.href;
+      return;
+    }
     if (url.href === window.location.href) {
       e.preventDefault();
       return;
@@ -101,6 +123,9 @@
   });
 
   window.addEventListener("popstate", () => {
+    const prev = lastLocation;
+    lastLocation = window.location.href;
+    if (samePage(prev, window.location.href)) return;
     navigate(window.location.href, false);
   });
 })();

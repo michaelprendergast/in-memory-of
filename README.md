@@ -39,16 +39,22 @@ glance. All colors and fonts are CSS custom properties at the top of
 
 ```
 index.html      the landing page — hero, a short intro, links out to
-                each section (Artwork/Photography/Sculpture/Text/Audio/
-                Sales), and a donations note
+                each section (Artwork/Photography/Mixed Media/Text/
+                Audio/Prints), and a donations note
 gallery.html    hero again, then the actual browsable gallery — type
                 tabs, filters, search, the tile grid and lightbox
+shop.html       the print shop — featured prints, the full catalog,
+                a size/quantity dialog and a cart (see "Print shop")
 about.html      a short note about the site
 obituary.html   the obituary
 styles.css      all styling; design tokens (color, type) at the top
 photos.js       the content manifest — the only file edited routinely
+prints.js       which pieces are for sale and in what sizes, plus the
+                shop's settings (prices, featured prints, Shopify)
 script.js       renders gallery.html's filter bar + tile grid from
                 photos.js (index.html is static, nothing to render)
+shop.js         renders shop.html from prints.js + photos.js; the cart
+                and the hand-off to Shopify checkout
 book.js         the page-turning viewer for "bound object" entries
 roll.js         the horizontal filmstrip viewer for "film roll" entries
 player.js       the persistent corner audio player
@@ -154,15 +160,37 @@ Every update is: resize the image (if adding artwork), add its entry
 to `photos.js`, commit, push. Deploys typically land within a minute
 or two; a hard refresh clears any stale cached copy of the page.
 
+## Print shop
+
+`shop.html` sells prints made to order by Lumaprints, with Shopify
+handling payment. All proceeds go to the fund for Lucien.
+
+- **What's for sale** is `PRINTS` in `prints.js`, keyed by the web
+  image of a `photos.js` entry (an artwork's `file`, or one frame of a
+  film roll). Remove a key to stop selling a piece; trim its `sizes` to
+  hold a size back. The gallery lightbox shows "Buy a print" for any
+  piece listed there.
+- **Sizes** are capped by the original's resolution: a size is offered
+  only if the art, fit inside a 0.5" white border, still prints at 200
+  dpi or better. Art is never cropped. `originals/print-sources.json`
+  (local only) maps each web image to the full-resolution original the
+  print file should be made from.
+- **Prices** go in `PRINT_SHOP.prices`; until every size has one, the
+  shop shows "Pricing coming soon".
+- **Checkout** stays disabled until the Shopify store exists. To turn
+  it on: create the products in Shopify (one product per piece, one
+  variant per size, priced to match `PRINT_SHOP.prices`), map each
+  variant to its Lumaprints product and print file in the Lumaprints
+  dashboard, then fill in `PRINT_SHOP.shopify` (store domain plus a
+  Storefront API token, which is public by design) and add each
+  piece's variant IDs as `variants` in `PRINTS`. The cart then hands
+  off to Shopify's checkout via the Storefront API's `cartCreate`.
+
 ## What still needs filling in
 
 - `favicon.ico` — the original site's favicon wasn't carried over;
   drop a new one in the repo root and it'll pick up automatically.
 - Actual artwork, music, and writing in `photos.js` (see "Adding
   content" above).
-- The Sales tab (`gallery.html?type=sales`) is a "coming soon"
-  placeholder — there's no `"sales"`-type content and no checkout yet.
-  When prints go on sale (likely via Shopify), it'll need either real
-  `"sales"` entries in `photos.js` or a dedicated integration; either
-  way, the tab and its empty-state message are already wired up in
-  `script.js` (search for `"sales"`).
+- The print shop's prices, the Shopify store, and print-ready files
+  (see "Print shop" above).

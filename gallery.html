@@ -33,6 +33,7 @@
     <nav class="site-nav" aria-label="Site pages">
       <a href="index.html">Home</a>
       <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="shop.html">Prints</a>
       <a href="about.html">About</a>
       <a href="obituary.html">Obituary</a>
     </nav>
@@ -48,10 +49,9 @@
 
 <div class="nav-row">
   <nav class="type-nav" id="type-nav" aria-label="Filter by section" hidden>
-    <!-- populated by script.js: Artwork / Photography / Sculpture /
-         Text / Audio / Sales / All. Sections with no entries yet just
-         fall through to the empty state (Sales gets its own
-         coming-soon message instead of the generic one). -->
+    <!-- populated by script.js: Artwork / Photography / Mixed Media /
+         Text / Audio / All. Sections with no entries yet just fall
+         through to the empty state. -->
   </nav>
   <div class="nav-utility">
     <input class="search-input" id="search-input" type="search" placeholder="Search" aria-label="Search everything on the site">
@@ -98,6 +98,7 @@
         <span class="lightbox-meta" id="lightbox-meta"></span>
       </div>
       <div class="lightbox-specs" id="lightbox-specs"></div>
+      <a class="lightbox-buy-link" id="lightbox-buy-link" href="shop.html" hidden>Buy a print</a>
     </figcaption>
   </figure>
   <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next item">&#8594;</button>
@@ -112,11 +113,13 @@
 </footer>
 
 <script src="photos.js"></script>
+<script src="prints.js"></script>
 <script src="script.js"></script>
 <script src="stats.js"></script>
 <script src="player.js"></script>
 <script src="book.js"></script>
 <script src="roll.js"></script>
+<script src="shop.js"></script>
 <script src="router.js"></script>
 </body>
 </html>
